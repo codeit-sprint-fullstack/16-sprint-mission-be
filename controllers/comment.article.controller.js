@@ -40,23 +40,25 @@ export const loadComments = async (req, res) => {
         let { articleId, cursor, limit } = req.query;
         articleId = Number(articleId);
         limit = Number(limit) || 10;
-        const comments = await prisma.comment.findMany({
-            where : {
-                articleId : articleId,
-                id : {
-                    lt : Number(cursor)
-                }
-            },
-            orderBy : {
-                id : 'desc'
-            },
-            take : limit
-        });
+
         if(!articleId){
             return res.status(400).json({
                 message : "게시글 아이디 미지정"
             })
         }
+
+        const whereCondition = { articleId: articleId };
+        if (cursor) {
+            whereCondition.id = { lt: Number(cursor) };
+        }
+
+        const comments = await prisma.comment.findMany({
+            where : whereCondition,
+            orderBy : {
+                id : 'desc'
+            },
+            take : limit
+        });
         return res.json(comments);
         
 

@@ -3,8 +3,10 @@ POST http://localhost:3000/api/articles
 Content-Type: application/json
 
 {
-    "title": "아리아리 동동",
-    "content" : "나와랏"
+    "title": "시험용게시글",
+    "content" : "이건 말이죠 아주 대단한 거란 말이죠 그렇다고 막 엄청난건 아니란 말이죠 이런걸 얼마에 팔아야하냔 말이죠",
+    "imageUrl" : "http//example.com"
+    
 }
 
 //loadOneProduct

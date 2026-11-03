@@ -5,7 +5,7 @@ export const createArticle = async (req, res) => {
     try {
         console.log('payload : ', req.body);
 
-        const { title, content} = req.body;
+        const { title, content, imageUrl } = req.body;
 
         if (!title || !content) {
             return res.status(400).json({
@@ -15,7 +15,8 @@ export const createArticle = async (req, res) => {
         const article = await prisma.article.create({
             data: {
                 title,
-                content
+                content,
+                imageUrl: imageUrl || null
             }
         });
 
@@ -33,8 +34,8 @@ export const createArticle = async (req, res) => {
 export const loadOneArticle = async (req, res) => {
     try {
         const article = await prisma.article.findUnique({
-            where : {
-                id : Number(req.params.id)
+            where: {
+                id: Number(req.params.id)
             }
         });
 
@@ -59,47 +60,36 @@ export const loadOneArticle = async (req, res) => {
 export const loadArticleList = async (req, res) => {
     try {
         let { page, pageSize, orderBy, keyword } = req.query;
-
         page = Number(page) || 1;
         pageSize = Number(pageSize) || 10;
-
         const where = keyword
             ? {
                   OR: [
-                      {
-                          title: {
-                              contains: keyword
-                          }
-                      },
-                      {
-                          content: {
-                              contains: keyword
-                          }
-                      }
+                      { title: { contains: keyword } },
+                      { content: { contains: keyword } }
                   ]
               }
             : {};
-
+        // 정렬 조건 처리 (favorite이면 favoriteCount 기준, 기본은 최신순)
+        let orderCondition = { createdAt: "desc" };
+        if (orderBy === 'favorite') {
+            orderCondition = { favoriteCount: "desc" };
+        }
         const articles = await prisma.article.findMany({
             where,
-            orderBy: { createdAt: "desc" },
-                
+            orderBy: orderCondition,
             skip: (page - 1) * pageSize,
             take: pageSize
         });
-
         const totalCount = await prisma.article.count({
             where
         });
-
         return res.json({
             list: articles,
             totalCount
         });
-
     } catch (error) {
         console.error("loadArticleList 에러 :", error);
-
         return res.status(500).json({
             message: "게시글 목록을 불러오는데 실패했습니다."
         });
@@ -136,7 +126,7 @@ export const removeArticle = async (req, res) => {
     try {
         const article = await prisma.article.delete({
             where: {
-                id : Number(req.params.id)
+                id: Number(req.params.id)
             }
         })
 

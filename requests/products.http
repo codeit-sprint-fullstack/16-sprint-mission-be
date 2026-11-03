@@ -11,7 +11,7 @@ Content-Type: application/json
 }
 
 //loadOneProduct
-GET http://localhost:3000/api/products/1
+GET http://localhost:3000/api/products/100
 //loadProductList
 GET http://localhost:3000/api/products/
 GET http://localhost:3000/api/products?page=1&pageSize=100&orderBy=recent
@@ -27,4 +27,5 @@ Content-Type: application/json
     "tags": ["테스트", "상품", "간지나는거임ㅅㄱ"]
 }
 //removeProduct
-DELETE http://localhost:3000/api/products/3
+DELETE http://localhost:3000/api/products/202 
+
