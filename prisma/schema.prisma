@@ -7,17 +7,19 @@ datasource db {
 }
 
 model Product {
-  id            Int      @id @default(autoincrement())
-  name          String   @db.VarChar(50)
+  id            Int               @id @default(autoincrement())
+  name          String            @db.VarChar(50)
   description   String
   tags          String[]
   images        String[]
-  ownerId       Int      @default(0) @map("owner_id")
-  favoriteCount Int      @default(0) @map("favorite_count")
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamp(6)
-  updatedAt     DateTime @default(now()) @map("updated_at") @db.Timestamp(6)
-  price         Int      @default(0)
+  price         Int               @default(0)
+  favoriteCount Int               @default(0) @map("favorite_count")
+  ownerId       Int               @map("owner_id")
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt     DateTime          @default(now()) @map("updated_at") @db.Timestamp(6)
 
+  owner         User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  favorites     ProductFavorite[]
   @@map("products")
 }
 
@@ -25,37 +27,53 @@ model ProductFavorite {
   userId    Int @map("user_id")
   productId Int @map("product_id")
 
-  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@id([userId, productId])
   @@map("product_favorites")
 }
 
-model User{
-    id          Int @id     @default(autoincrement())
-    email      String     @unique
-    nickname   String
-    image     String? @map("image_url")
-    encryptedPassword String @db.VarChar(100) @map("encrypted_password")
-    createdAt     DateTime @default(now()) @map("created_at") @db.Timestamp(6)
-    updatedAt     DateTime @default(now()) @map("updated_at") @db.Timestamp(6)
+model User {
+  id                Int               @id @default(autoincrement())
+  email             String            @unique
+  nickname          String
+  image             String?           @map("image_url")
+  encryptedPassword String            @map("encrypted_password")
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamp(6)
 
+  products          Product[]
+  productFavorites  ProductFavorite[]
+  articles          Article[]
+  articleLikes      ArticleLike[]  
   @@map("users")
 }
 
 model Article {
-  id        Int      @id @default(autoincrement())
+  id        Int           @id @default(autoincrement())
   title     String
   content   String
-  imageUrl      String?  @map("image_url")
-  favoriteCount Int  @default(0) @map("favorite_count")
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @default(now()) @map("updated_at")
+  image     String?       @map("image_url")
+  likeCount Int           @default(0) @map("like_count")
+  writerId  Int           @map("writer_id")
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
 
+  writer    User          @relation(fields: [writerId], references: [id], onDelete: Cascade)
+  likes     ArticleLike[]
   @@map("articles")
 }
+model ArticleLike {
+  userId    Int @map("user_id")
+  articleId Int @map("article_id")
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  
+  @@id([userId, articleId])
+  @@map("article_likes")
+}
+
 //게시글의 댓글
 model Comment {
   id        Int      @id @default(autoincrement())

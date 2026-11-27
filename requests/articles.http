@@ -10,9 +10,9 @@ Content-Type: application/json
 }
 
 //loadOneProduct
-GET http://localhost:3000/api/articles/2
+GET http://localhost:3000/articles/3
 //loadProductList
-GET http://localhost:3000/api/articles/
+GET http://localhost:3000/articles/
 GET http://localhost:3000/api/articles?page=1&pageSize=50
 //editProduct
 PATCH http://localhost:3000/api/articles/1
@@ -25,3 +25,9 @@ Content-Type: application/json
 
 //removeProduct
 DELETE http://localhost:3000/api/articles/3
+
+//addLike
+POST http://localhost:3000/api/articles/1/like
+
+//removeLike
+DELETE http://localhost:3000/api/articles/1/like

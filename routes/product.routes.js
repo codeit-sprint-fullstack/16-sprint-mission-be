@@ -5,15 +5,22 @@ import {
     loadOneProduct,
     loadProductList,
     editProduct,
-    removeProduct
+    removeProduct,
+    addFavorite,
+    removeFavorite 
 } from '../controllers/product.controller.js';
+import { authenticate } from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
-router.post('/', createProduct);
+// 조회 api
 router.get('/:id', loadOneProduct);
 router.get('/', loadProductList);
-router.patch('/:id', editProduct);
-router.delete('/:id', removeProduct);
+
+router.post('/', authenticate, createProduct);
+router.patch('/:id', authenticate, editProduct);
+router.delete('/:id', authenticate, removeProduct);
+router.post('/:id/favorite', authenticate, addFavorite);
+router.delete('/:id/favorite', authenticate, removeFavorite);
 
 export default router;

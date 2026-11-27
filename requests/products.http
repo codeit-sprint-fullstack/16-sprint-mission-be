@@ -1,22 +1,22 @@
 //createProduct
-POST http://localhost:3000/api/products
+POST http://localhost:3000/products
 Content-Type: application/json
 
 {
     "images": ["http://example.com","http://example.com"],
-    "name": "100번째 상품",
-    "description": "축하합니다! 판다마켓의 역사에 기록된 100번째 상품입니다.",
+    "name": "1번째 상품",
+    "description": "축하합니다! 판다마켓의 역사에 기록된 1번째 상품입니다.",
     "price": 100,
     "tags": ["테스트", "상품"]
 }
 
 //loadOneProduct
-GET http://localhost:3000/api/products/100
+GET http://localhost:3000/products/1
 //loadProductList
-GET http://localhost:3000/api/products/
-GET http://localhost:3000/api/products?page=1&pageSize=100&orderBy=recent
+GET http://localhost:3000/products/
+GET http://localhost:3000/products?page=1&pageSize=100&orderBy=recent
 //editProduct
-PATCH http://localhost:3000/api/products/82
+PATCH http://localhost:3000/products/82
 Content-Type: application/json
 
 {
@@ -27,5 +27,11 @@ Content-Type: application/json
     "tags": ["테스트", "상품", "간지나는거임ㅅㄱ"]
 }
 //removeProduct
-DELETE http://localhost:3000/api/products/202 
+DELETE http://localhost:3000/products/202 
+
+//addFavorite
+POST http://localhost:3000/products/15/favorite
+
+//removeFavorite
+DELETE http://localhost:3000/products/15/favorite
 
