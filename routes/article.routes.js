@@ -5,15 +5,23 @@ import {
     loadArticleList,
     loadOneArticle,
     editArticle,
-    removeArticle
+    removeArticle,
+    addLike,
+    removeLike,
 } from '../controllers/article.controller.js';
+import { authenticate } from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
-router.post('/', createArticle);
+
 router.get('/:id', loadOneArticle);
 router.get('/', loadArticleList);
-router.patch('/:id', editArticle);
-router.delete('/:id', removeArticle);
+
+
+router.post('/', authenticate, createArticle);
+router.patch('/:id', authenticate, editArticle);
+router.delete('/:id', authenticate, removeArticle);
+router.post('/:id/like', authenticate, addLike);
+router.delete('/:id/like', authenticate, removeLike);
 
 export default router;

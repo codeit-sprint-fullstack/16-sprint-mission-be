@@ -3,12 +3,12 @@ POST http://localhost:3000/api/comments/articles
 Content-Type: application/json
 
 {
-    "content": "쫀쫀이 쫀ㅇㄴㅁㄹㅇㄴ쫀",
-    "articleId" : 1
+    "content": "팔지마ㅁㄹㄴㅁㄴㅇ그럼",
+    "articleId" : 45
 }
 
 //loadComments
-GET http://localhost:3000/api/comments/articles?articleId=1&limit=4&cursor=12
+GET http://localhost:3000/api/comments/articles?articleId=45
 
 
 //editComment
